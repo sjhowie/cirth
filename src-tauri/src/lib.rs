@@ -58,7 +58,8 @@ const BG_DARK: tauri::window::Color = tauri::window::Color(0x28, 0x2c, 0x34, 0xf
 
 /// Creates the main window (`"create": false` in tauri.conf.json) hidden, gives it the theme's background, then shows it.
 /// Without this, a dark theme opens on a white window for about 300 ms (WebView2's default background before first paint).
-/// The theme setting is also injected into the page so its first paint already uses the right theme (see app.html).
+/// The theme setting is also injected into the page so its first paint already uses the right theme (see index.html).
+/// Don't use `.theme()` on the builder instead: it also forces WebView2's `prefers-color-scheme`, which breaks "system".
 fn create_main_window(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     let config = app.config().app.windows.iter().find(|w| w.label == "main").cloned().ok_or("tauri.conf.json has no \"main\" window")?;
     migrate::from_old_name(app.handle());

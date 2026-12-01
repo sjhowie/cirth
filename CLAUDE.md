@@ -63,4 +63,14 @@ A change is done when vitest, check, cargo test and clippy pass, plus E2E for an
 - **Files are CRLF** (`core.autocrlf=true`). Edit them with editor tools, not `sed` or heredocs.
 - **Svelte 5 runes.** Stores are classes with `$state` fields in `*.svelte.ts` files.
 - **Errors are explicit and logged.** On the frontend, use `reportError` / `notifyError`. In Rust, return `AppError` and call `log::error!`.
-- **Git:** work on `dev`. Move `main` forward only when Steve asks; it is always a fast-forward of `dev`. The remote is `origin`, Steve's public GitHub repo (`sjhowie/cirth`, MIT-licensed, reached as the `sjhowie` account). Push and release only when Steve asks; a pushed `v*` tag publishes a release that every installed copy is offered.
+- **Git:** work on `dev`. Move `main` forward only when Steve asks; it is always a fast-forward of `dev`. The remote is `origin`, Steve's public GitHub repo (`sjhowie/cirth`, MIT-licensed, reached as the `sjhowie` account). Commit, push and release only when Steve asks; a pushed `v*` tag publishes a release that every installed copy is offered.
+- **No pull requests.** Work reaches `main` only by that fast-forward. Don't open, offer or mention a PR; finish at "committed on `dev`, here are the commits".
+- **Commit messages:** no attribution or co-author lines. For several lines use repeated `-m` flags or `git commit -F <file>`, not a heredoc.
+
+## Working with Steve
+
+- **Be concise.** Lead with the result; no filler. Stay on the task asked; no unrelated refactors.
+- **Commands for Steve are pwsh 7**, in ` ```powershell ` blocks, with Windows paths.
+- **Prove it before saying done**, then say what was verified (what ran and what it showed) apart from what is assumed. A described test is not a run test.
+- **Two failed fixes means the diagnosis is wrong.** Stop patching and test the assumption under both.
+- **Ask one targeted question** when a requirement is ambiguous, before writing much code.
