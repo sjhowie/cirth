@@ -96,7 +96,7 @@ npm run tauri build
 - UTF-16 files without a BOM aren't detected, and UTF-16 is always saved with a BOM.
 - Folder search matches non-ASCII text only in UTF-8 and UTF-16 files.
 - On Windows 11, "Open with Cirth" is under "Show more options" (or `Shift`+right-click). The short top-level menu only lists apps installed as a signed app package, which needs a paid code-signing certificate.
-- Released and tested on Windows 11 only. CI (`.github/workflows/ci.yml`) builds Linux (AppImage, .deb) and macOS (.dmg) on every push to `dev` and runs the unit tests there, with the bundles as run artifacts; they aren't released, signed or covered by E2E.
+- Released and tested on Windows 11 only. CI (`.github/workflows/ci.yml`) builds Linux (AppImage, .deb) and macOS (.dmg) on every push to `dev` and runs the unit tests there, with the bundles as run artifacts; they aren't released, signed or covered by E2E. Dropping files on the window opens them on Windows only (`file_drop.rs`); elsewhere a file drop does nothing yet.
 
 ## License
 
