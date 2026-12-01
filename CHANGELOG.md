@@ -1,7 +1,7 @@
 # Changelog
 What changed in each Cirth release, newest first.
 
-## Unreleased
+## 0.3.3 - 2026-12-01
 ### New
 - Added switching tabs from the keyboard: `Ctrl+Tab` and `Ctrl+Shift+Tab` (or `Ctrl+PgDn` and `Ctrl+PgUp`) for the next and previous tab, `Ctrl+1` to `Ctrl+8` for a tab by position and `Ctrl+9` for the last.
 ### Fixed
