@@ -176,6 +176,8 @@ const keyLabels: Record<string, string> = {
   backspace: "Backspace",
   delete: "Delete",
   tab: "Tab",
+  pageup: "PgUp",
+  pagedown: "PgDn",
 };
 
 function formatStroke(stroke: string, isMac: boolean): string {

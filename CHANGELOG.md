@@ -1,6 +1,12 @@
 # Changelog
 What changed in each Cirth release, newest first.
 
+## Unreleased
+### New
+- Added switching tabs from the keyboard: `Ctrl+Tab` and `Ctrl+Shift+Tab` (or `Ctrl+PgDn` and `Ctrl+PgUp`) for the next and previous tab, `Ctrl+1` to `Ctrl+8` for a tab by position and `Ctrl+9` for the last.
+### Fixed
+- Fixed opening a file you don't have permission to read doing nothing; Cirth now says access was denied and that it may need to run as administrator.
+
 ## 0.3.2 - 2026-11-19
 ### New
 - Added dragging text onto another tab: rest on the tab to open it, then drop the text into that document.

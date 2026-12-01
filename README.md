@@ -26,6 +26,8 @@ No compiling, debugging or extensions; that's on purpose.
 | New / Open file / Open folder | `Ctrl+N` / `Ctrl+O` / `Ctrl+K Ctrl+O` |
 | Save / Save As / Save All | `Ctrl+S` / `Ctrl+Shift+S` / `Ctrl+Alt+S` |
 | Close tab | `Ctrl+W` |
+| Next / Previous tab | `Ctrl+Tab` or `Ctrl+PgDn` / `Ctrl+Shift+Tab` or `Ctrl+PgUp` |
+| Go to tab 1-8 / Last tab | `Ctrl+1`-`Ctrl+8` / `Ctrl+9` |
 | Command palette / Go to file | `Ctrl+Shift+P` / `Ctrl+P` (type `:120` to jump to a line) |
 | Find / Replace in file | `Ctrl+F` / `Ctrl+H` |
 | Find in folder | `Ctrl+Shift+F` (Esc in the search box brings the tree back) |
@@ -53,7 +55,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 ```
 
-`npm run e2e` runs the real-app suite (16 scenarios). It starts Vite and launches the debug exe (`cargo build` first), then drives WebView2 over its remote-debugging port with `playwright-core` and checks the bytes on disk. The app runs on a hidden Windows desktop, so you can keep working while it runs; set `$env:SE_E2E_VISIBLE = '1'` to watch it. Set `SE_EXE` to an installed exe to test a release build instead. The native Open and Save dialogs aren't covered. The suite never touches your real settings or WebView2 profile: each run points the app at a temp folder (`CIRTH_CONFIG_DIR`) and deletes it at the end. A scenario that can't run (for example the single-instance one while a Cirth is open) is reported as `SKIP`, not as passed.
+`npm run e2e` runs the real-app suite (17 scenarios). It starts Vite and launches the debug exe (`cargo build` first), then drives WebView2 over its remote-debugging port with `playwright-core` and checks the bytes on disk. The app runs on a hidden Windows desktop, so you can keep working while it runs; set `$env:SE_E2E_VISIBLE = '1'` to watch it. Set `SE_EXE` to an installed exe to test a release build instead. The native Open and Save dialogs aren't covered. The suite never touches your real settings or WebView2 profile: each run points the app at a temp folder (`CIRTH_CONFIG_DIR`) and deletes it at the end. A scenario that can't run (for example the single-instance one while a Cirth is open) is reported as `SKIP`, not as passed.
 
 ## Install
 
@@ -93,6 +95,7 @@ npm run tauri build
 - Box selection can't extend past the end of a short line (no virtual space; see Possible enhancements). Copy Line Up/Down have no shortcut because Shift+Alt+Up/Down select the box; they're in the command palette.
 - UTF-16 files without a BOM aren't detected, and UTF-16 is always saved with a BOM.
 - Folder search matches non-ASCII text only in UTF-8 and UTF-16 files.
+- On Windows 11, "Open with Cirth" is under "Show more options" (or `Shift`+right-click). The short top-level menu only lists apps installed as a signed app package, which needs a paid code-signing certificate.
 - Released and tested on Windows 11 only. CI (`.github/workflows/ci.yml`) builds Linux (AppImage, .deb) and macOS (.dmg) on every push to `dev` and runs the unit tests there, with the bundles as run artifacts; they aren't released, signed or covered by E2E.
 
 ## License

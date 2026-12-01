@@ -71,10 +71,12 @@ impl AppError {
     /// Maps an I/O error, naming the path it concerns.
     pub fn from_io_at(path: &Path, err: &std::io::Error) -> Self {
         let message = format!("{}: {err}", path.display());
-        if err.kind() == std::io::ErrorKind::NotFound {
-            Self::not_found(message)
-        } else {
-            Self::io(message)
+        match err.kind() {
+            std::io::ErrorKind::NotFound => Self::not_found(message),
+            std::io::ErrorKind::PermissionDenied => {
+                Self::io(format!("{message}. It may need Cirth to run as administrator."))
+            }
+            _ => Self::io(message),
         }
     }
 }

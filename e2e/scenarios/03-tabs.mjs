@@ -13,6 +13,25 @@ export async function run(t) {
   await page.waitForFunction(() => document.querySelectorAll('.strip .tab').length === 3, null, { timeout: 15000 });
   t.eq((await ui.tabs(page)).map((x) => x.title), ['a.txt', 'b.txt', 'c.txt'], 'three tabs open');
   t.eq(await ui.activeTitle(page), 'c.txt', 'last opened is active');
+
+  // Keyboard tab switching, with the editor focused (its own keymap must not get the keys first).
+  await ed.focus(page);
+  const switches = [
+    ['Control+Tab', 'a.txt', 'Ctrl+Tab wraps from the last tab to the first'],
+    ['Control+Tab', 'b.txt', 'Ctrl+Tab moves to the next tab'],
+    ['Control+Shift+Tab', 'a.txt', 'Ctrl+Shift+Tab moves to the previous tab'],
+    ['Control+PageUp', 'c.txt', 'Ctrl+PgUp wraps from the first tab to the last'],
+    ['Control+PageDown', 'a.txt', 'Ctrl+PgDn moves to the next tab'],
+    ['Control+2', 'b.txt', 'Ctrl+2 goes to the second tab'],
+    ['Control+9', 'c.txt', 'Ctrl+9 goes to the last tab'],
+    ['Control+5', 'c.txt', 'Ctrl+5 with three tabs does nothing'],
+  ];
+  for (const [key, want, label] of switches) {
+    await page.keyboard.press(key);
+    t.eq(await ui.activeTitle(page), want, label);
+  }
+  t.eq((await ed.doc(page)).split('\n')[0], 'c line 1', 'editor shows the switched-to document');
+  t.eq(await ed.doc(page).then((d) => d.includes('\t')), false, 'Ctrl+Tab inserted no tab character');
   t.eq(await page.locator('aside.sidebar').count(), 0, 'sidebar hidden when launched with files only (no folder)');
   await page.keyboard.press('Control+b');
   await page.locator('aside.sidebar .empty').waitFor({ timeout: 5000 });

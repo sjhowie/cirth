@@ -142,14 +142,18 @@ pub fn rename_sync(from: &Path, to: &Path) -> Result<(), AppError> {
 pub fn startup_paths_from(args: impl Iterator<Item = String>, base: &Path) -> Vec<String> {
     args.filter(|a| !a.trim().is_empty()).filter_map(|a| {
         let p = base.join(&a); // an absolute argument replaces `base`
-        if !p.exists() {
-            return None;
+        // Not `exists()`: it says false when access is denied, and the path would vanish without a word.
+        // Kept paths that can't be read reach the frontend, whose open reports the error.
+        match p.try_exists() {
+            Ok(false) => return None,
+            Ok(true) => {}
+            Err(e) => log::warn!("get_startup_paths: cannot check {a}, opening anyway: {e}"),
         }
         match dunce::canonicalize(&p) {
             Ok(c) => Some(c.to_string_lossy().into_owned()),
             Err(e) => {
-                log::error!("get_startup_paths: cannot canonicalize {a}: {e}");
-                None
+                log::warn!("get_startup_paths: cannot canonicalize {a}, using it as given: {e}");
+                Some(dunce::simplified(&p).to_string_lossy().into_owned())
             }
         }
     })

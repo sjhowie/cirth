@@ -3,12 +3,13 @@ import { openSearchPanel, gotoLine } from "@codemirror/search";
 import { copyLineDown, copyLineUp, redo, selectAll, undo } from "@codemirror/commands";
 import type { EditorView } from "@codemirror/view";
 import { registerCommand, setCommandErrorHandler } from "./commands";
-import { getView } from "./editorHost.svelte";
+import { activateTab, getView } from "./editorHost.svelte";
 import { closeActiveTab, newTab, openFilesDialog, openFolderDialog, saveAll, saveTab, saveTabAs } from "./files";
 import { formatActiveDocument } from "./format";
 import { openAbout, openChangelog } from "./helpDialogs.svelte";
 import { layout } from "./layout.svelte";
 import { reportError } from "./notifications.svelte";
+import { isMac } from "./platform";
 import { settings, updateSettings } from "./settings.svelte";
 import { tabsStore } from "./tabs.svelte";
 import { checkForUpdate } from "./updater.svelte";
@@ -20,6 +21,21 @@ function withView(fn: (v: EditorView) => unknown): () => void {
     fn(v);
     v.focus();
   };
+}
+
+/** Activates the tab `step` places from the active one, wrapping at either end. */
+function cycleTab(step: number): void {
+  const tabs = tabsStore.tabs;
+  if (tabs.length < 2) return;
+  const i = tabs.findIndex((t) => t.id === tabsStore.activeId);
+  activateTab(tabs[(i + step + tabs.length) % tabs.length].id);
+}
+
+/** Activates tab `n` (1-based); 9 is always the last tab, as in browsers. */
+function goToTab(n: number): void {
+  const tabs = tabsStore.tabs;
+  const tab = n === 9 ? tabs.at(-1) : tabs[n - 1];
+  if (tab) activateTab(tab.id);
 }
 
 export function registerAppCommands(): void {
@@ -79,6 +95,30 @@ export function registerAppCommands(): void {
     },
   });
   registerCommand({ id: "view.explorer", label: "Show Explorer", category: "View", run: () => void (layout.sidebarVisible = true) });
+  // macOS keeps Cmd+Tab for switching apps, so its tab keys are Ctrl+Tab and Cmd+Option+arrows.
+  registerCommand({
+    id: "view.nextTab",
+    label: "Next Tab",
+    category: "View",
+    keys: isMac ? ["Ctrl-Tab", "Mod-Alt-ArrowRight"] : ["Mod-Tab", "Mod-PageDown"],
+    run: () => cycleTab(1),
+  });
+  registerCommand({
+    id: "view.previousTab",
+    label: "Previous Tab",
+    category: "View",
+    keys: isMac ? ["Ctrl-Shift-Tab", "Mod-Alt-ArrowLeft"] : ["Mod-Shift-Tab", "Mod-PageUp"],
+    run: () => cycleTab(-1),
+  });
+  for (let n = 1; n <= 9; n++) {
+    registerCommand({
+      id: `view.tab${n}`,
+      label: n === 9 ? "Go to Last Tab" : `Go to Tab ${n}`,
+      category: "Tabs",
+      keys: [`Mod-${n}`],
+      run: () => goToTab(n),
+    });
+  }
   registerCommand({
     id: "view.wordWrap",
     label: "Toggle Word Wrap",
